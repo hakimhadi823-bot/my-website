@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sotto Marina | مطعم إيطالي أصيل</title>
+  <!-- Preconnect for Google Fonts and Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts: elegant serif for headings, clean sans for body -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffcf8;
+      color: #1e1a17;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* warm color palette: deep red/burgundy, warm orange/gold, black/dark accents */
+    :root {
+      --primary-red: #b83b2d;
+      --primary-orange: #e67e22;
+      --deep-black: #1f1c1a;
+      --warm-gold: #d4af37;
+      --light-cream: #fff5ed;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1, h2, h3, .logo, .menu-item-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(31, 28, 26, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--primary-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fef3e2;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-orange);
+    }
+
+    /* reservation btn in nav (mobile-friendly) */
+    .nav-reserve {
+      background: var(--primary-orange);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      color: #1f1c1a !important;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .nav-reserve:hover {
+      background: #cf711f;
+      color: white !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format') center/cover no-repeat;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      opacity: 0.95;
+    }
+
+    .btn-reservation {
+      background-color: var(--primary-orange);
+      border: none;
+      color: #1f1c1a;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.9rem 2.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-reservation:hover {
+      background-color: #cf711f;
+      transform: scale(1.02);
+      color: white;
+    }
+
+    /* Section styling */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      color: #2c241f;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--primary-orange);
+      margin: 0.8rem auto 0;
+      border-radius: 4px;
+    }
+
+    /* Menu Categories */
+    .menu-categories {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: transparent;
+      border: 1px solid #ddc7b5;
+      padding: 0.6rem 1.8rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      color: #3e2e26;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--primary-red);
+      border-color: var(--primary-red);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      border: 1px solid #f8ede3;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-img {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .menu-info {
+      padding: 1.3rem;
+    }
+
+    .menu-item-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      color: var(--primary-red);
+      font-weight: 700;
+    }
+
+    .desc {
+      color: #5f534b;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    /* About us */
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      color: #3e3029;
+    }
+
+    .about-highlight {
+      font-weight: 600;
+      color: var(--primary-red);
+    }
+
+    .about-img {
+      flex: 1;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 320px;
+      background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format') center/cover no-repeat;
+      min-width: 250px;
+    }
+
+    /* Contact section */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      background: #fffaf5;
+      border-radius: 40px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item i {
+      font-size: 1.8rem;
+      color: var(--primary-orange);
+      width: 40px;
+    }
+
+    .contact-item h4 {
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .hours-box {
+      background: #fff0e5;
+      padding: 1rem 1.5rem;
+      border-radius: 24px;
+    }
+
+    .hours-box p {
+      margin: 0.3rem 0;
+    }
+
+    .map-placeholder {
+      flex: 1;
+      background: #e7d9cf;
+      border-radius: 28px;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #5a3e32;
+      font-weight: 500;
+    }
+
+    /* Reservation Modal (lightbox) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
